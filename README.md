@@ -2,12 +2,15 @@
 
 Cloud cost forecasting, anomaly detection, and executive dashboarding — built on **Snowflake, Python, and Power BI**.
 
-![Architecture](images/architecture_diagram.png)
+![Architecture](architecture_diagram.png)
 
 ## Problem
 
 Cloud teams often lack visibility into where spend is going, why it spikes, and whether current trends will blow the budget. This project simulates a real FinOps (cloud financial operations) workflow: consolidating raw AWS billing data into a governed data model, detecting unusual cost spikes automatically, forecasting future spend, and surfacing it all in an executive-ready dashboard.
 
+## PowerBi
+![Executive Summary](summary.png)
+![Detialed View](details.png)
 ## Key Results
 
 | Metric | Result |
@@ -38,35 +41,10 @@ Moving detection to a finer grain (account + service + day) still failed — the
 
 Excluding the current value from its own baseline (`.shift(1)` before the rolling calculation) fixed it: max z-score jumped to **17.16**, and the model could finally be validated against 628 known ground-truth anomalies — Precision 0.21, Recall 0.28, F1 0.24, using a fixed, un-tuned threshold to keep the evaluation honest.
 
-Full debugging log with every iteration, root cause, and fix: [`docs/build_guide.md`](docs/build_guide.md)
-
-## Repository Structure
-
-```
-finops-cost-intelligence/
-├── README.md
-├── sql/
-│   ├── 01_schema_setup.sql              # Star schema: dim + fact tables, integrity checks
-│   ├── 02_rolling_avg_view.sql          # 7-day rolling average window function view
-│   ├── 03_anomaly_results_verification.sql
-│   └── 04_multi_platform_consolidation.sql   # AWS + BigQuery-style UNION ALL reconciliation
-├── notebooks/
-│   └── forecasting_and_anomaly_detection.ipynb   # (add your notebook here)
-├── data/
-│   └── sample/
-│       └── finops_cur_sample_preview.csv     # 500-row preview (full 162K dataset generated via script below)
-├── images/
-│   ├── architecture_diagram.png
-│   ├── dashboard_page1_summary.png       # (add your Power BI screenshots here)
-│   └── dashboard_page2_detail.png
-└── docs/
-    └── build_guide.md                    # Full step-by-step build + debugging log
-```
 
 ## Reproducing the Dataset
 
-The full 162,000-row dataset is generated synthetically rather than committed to the repo (keeps the repo lightweight). See `docs/build_guide.md` Phase 1 for the generator script, or use the 500-row preview in `data/sample/` to inspect the schema directly.
-
+The full 162,000-row dataset is generated synthetically rather than committed to the repo (keeps the repo lightweight). See `build_guide.md` Phase 1 for the generator script.
 ## Tech Stack
 
 `Snowflake` `Python` (pandas, NumPy, statsmodels, scikit-learn) `SQL` `Power BI` `DAX`
