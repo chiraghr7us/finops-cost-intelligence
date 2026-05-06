@@ -51,4 +51,4 @@ The full 162,000-row dataset is generated synthetically rather than committed to
 
 ## Notes on Scale
 
-This project was validated at two scales — a primary 162,000-row dataset used for deep analysis, and a second, independently-generated 8,000,000-row dataset (built directly in Snowflake) to confirm the pipeline holds at larger volume. Forecast accuracy improves substantially at the larger scale (6.64% → 0.77% MAPE), which is explained by a statistical variance-reduction effect from aggregating more granular line items per day — not a change in model quality. Full explanation in `docs/build_guide.md`, Section 6.
+This project was validated at two scales — a primary 162,000-row dataset used for deep analysis, and a second, independently-generated 8,000,000-row dataset (built directly in Snowflake) to confirm the pipeline holds at larger volume. Forecast accuracy improves substantially at the larger scale (6.64% → 0.77% MAPE), which is explained by a statistical variance-reduction effect from aggregating more granular line items per day — not a change in model quality. Full explanation in `build_guide.md`, Section 6.
