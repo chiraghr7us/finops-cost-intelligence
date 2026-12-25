@@ -17,8 +17,29 @@ Cloud teams often lack visibility into where spend is going, why it spikes, and 
 |---|---|
 | Forecast accuracy (21-day holdout) | **6.64% MAPE** |
 | Scale validated at | **8,000,000 rows** (0.77% MAPE at that scale) |
+| Cost scenarios (next 12 months, simulated) | Prices rising: **$3.16M**. With a 1-year commitment: **$2.81M** |
 | Anomalies detected | **834 flagged**, F1 **0.24** validated against 628 known ground-truth anomalies |
 | Data integrity | 100% reconciliation between raw and modeled data, at both scales |
+
+## Cost scenarios for the next 12 months
+
+This part splits cost into **usage × price**, because they change for different reasons. It uses 24 months of simulated billing data that extends this project's usage and price levels, with one 6% server price rise added in March 2026.
+
+![Three cost scenarios](cost_scenarios.png)
+
+| Scenario | Next 12 months | vs. last 12 months |
+|---|---|---|
+| Prices stay flat | $3.04M | +15.8% |
+| Prices rise 6% again in March 2027 | $3.16M | +20.4% |
+| Prices rise, with a 1-year commitment on 60% of server cost | $2.81M | +7.1% |
+
+- **Why the bill grew:** 70% of the year-over-year increase came from more usage and 30% from higher prices.
+- **Forecast check:** the usage × price forecast was off by 0.6% a month on 6 months it hadn't seen, compared with 4.0% for repeating the last month.
+- **Recommendation:** commit 60% of server cost for one year, and leave the rest flexible in case usage falls.
+
+**Limits:** The data and savings are simulated. The 25% discount is an assumption, and the estimate assumes the commitment is fully used. The data grows steadily by design, so the forecast error is lower than a real bill would give.
+
+Code: [`cost_scenarios.ipynb`](cost_scenarios.ipynb). To run it without the original dataset, load [`base_rates.csv`](base_rates.csv) into `base` in place of the first query.
 
 ## Architecture
 
@@ -47,7 +68,7 @@ Excluding the current value from its own baseline (`.shift(1)` before the rollin
 The full 162,000-row dataset is generated synthetically rather than committed to the repo (keeps the repo lightweight).
 ## Tech Stack
 
-`Snowflake` `Python` (pandas, NumPy, statsmodels, scikit-learn) `SQL` `Power BI` `DAX`
+`Snowflake` `Python` (pandas, NumPy, statsmodels, scikit-learn) `DuckDB` `SQL` `Power BI` `DAX`
 
 ## Notes on Scale
 
